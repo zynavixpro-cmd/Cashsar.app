@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>🚀 عرض مغلق خلال 24 ساعة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <style>
+        :root{
+            --bg:#0f0c29;
+            --gradient:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+            --neon:#00f3ff;
+            --neon2:#ff00c8;
+            --radius:15px;
+            --transition:.4s ease;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif}
+        body{
+            background:var(--gradient);
+            color:#fff;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            position:relative;
+        }
+        /* TOP BAR */
+        .top-bar{
+            position:absolute;top:0;left:0;right:0;
+            background:rgba(0,0,0,.25);
+            backdrop-filter:blur(5px);
+            padding:10px 15px;
+            font-size:13px;
+            display:flex;align-items:center;justify-content:center;gap:8px;
+            animation:pulse 2s infinite;
+        }
+        @keyframes pulse{50%{opacity:.7}}
+        /* MAIN CARD */
+        .card{
+            background:rgba(255,255,255,.05);
+            backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,.1);
+            border-radius:var(--radius);
+            padding:50px 35px;
+            max-width:580px;
+            width:90%;
+            text-align:center;
+            box-shadow:0 25px 50px rgba(0,0,0,.3);
+            position:relative;
+            z-index:10;
+        }
+        h1{font-size:32px;margin-bottom:10px;background:linear-gradient(90deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .sub{text-align:center;font-size:16px;color:#e0e0e0;margin-bottom:25px;line-height:1.7}
+        /* TRUST */
+        .trust{display:flex;justify-content:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+        .trust span{background:rgba(0,0,0,.3);padding:6px 14px;border-radius:20px;font-size:12px;display:flex;align-items:center;gap:6px}
+        .trust i{font-size:14px;color:var(--neon)}
+        /* COUNTDOWN CIRCLE */
+        .circle-wrapper{position:relative;width:140px;height:140px;margin:20px auto}
+        svg circle{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10}
+        svg .progress{stroke:var(--neon);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+        .circle-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:42px;font-weight:700}
+        /* CTA */
+        .cta{
+            background:var(--neon);
+            color:var(--bg);
+            border:none;
+            width:100%;
+            padding:16px;
+            font-size:20px;
+            font-weight:700;
+            border-radius:var(--radius);
+            cursor:pointer;
+            transition:var(--transition);
+            box-shadow:0 0 20px var(--neon);
+            position:relative;
+            overflow:hidden;
+        }
+        .cta:hover{transform:scale(1.03);box-shadow:0 0 30px var(--neon)}
+        .cta:disabled{background:#555;color:#aaa;box-shadow:none;cursor:not-allowed}
+        .cta i{margin-right:8px}
+        /* Footer */
+        footer{margin-top:25px;font-size:11px;color:#aaa}
+        footer a{color:var(--neon);text-decoration:none}
+        /* Particles */
+        #particles{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+    </style>
+</head>
+
+<body>
+<!-- TOP BAR -->
+<div class="top-bar">
+    <i class="fa-solid fa-bell"></i>
+    <span>🔥 عدد محدود من المقاعد – العرض ينتهي خلال 24 ساعة</span>
+</div>
+
+<!-- Particles Background -->
+<div id="particles"></div>
+
+<!-- MAIN CARD -->
+<div class="card">
+    <!-- TRUST -->
+    <div class="trust">
+        <span><i class="fa-solid fa-lock"></i> SSL محمي</span>
+        <span><i class="fa-solid fa-shield-halved"></i> تم التحقق</span>
+        <span><i class="fa-solid fa-headset"></i> دعم 24/7</span>
+    </div>
+
+    <h1>عرض مغلق قريباً</h1>
+    <p class="sub">
+        اضغط الآن قبل إغلاق التسجيل وابدأ تحقيق أول 100$ من الإنترنت خلال 48 ساعة باستخدام أدواتنا المجانية.
+    </p>
+
+    <!-- COUNTDOWN CIRCLE -->
+    <div class="circle-wrapper">
+        <svg width="140" height="140">
+            <circle cx="70" cy="70" r="60"></circle>
+            <circle class="progress" cx="70" cy="70" r="60"
+                    stroke-dasharray="377" stroke-dashoffset="377"
+                    id="progress-circle"></circle>
+        </svg>
+        <div class="circle-text" id="count">7</div>
+    </div>
+
+    <!-- CTA -->
+    <button class="cta" id="cta" disabled>
+        <i class="fa-solid fa-rocket"></i> سيتم التحويل تلقائياً...
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        بالمتابعة فإنك توافق على <a href="#">الشروط</a> و<a href="#">الخصوصية</a>.
+    </footer>
+</div>
+
+<script>
+/* 1) PARTICLES */
+particlesJS('particles',{
+    particles:{number:{value:70},shape:{type:'circle'},size:{value:3,random:true},line_linked:{enable:false},move:{bounce:false,speed:2}}
+});
+
+/* 2) COUNTDOWN & REDIRECT */
+const cpaLink = "https://savebig.pro/a/NkXO3uNnltjLN4";
+let sec = 7;
+const progress = document.getElementById('progress-circle');
+const countTxt = document.getElementById('count');
+const ctaBtn   = document.getElementById('cta');
+const total    = 377; // circumference 2πr = 2*π*60 ≈ 377
+
+const timer = setInterval(()=>{
+    sec--;
+    const offset = total - (total * (7-sec)/7);
+    progress.style.strokeDashoffset = offset;
+    countTxt.textContent = sec;
+    if(sec <= 0){
+        clearInterval(timer);
+        ctaBtn.innerHTML = '<i class="fa-solid fa-fire"></i> احجز مقعدك المجاني الآن';
+        ctaBtn.disabled  = false;
+        ctaBtn.onclick   = ()=> window.location.href = cpaLink;
+        // تحويل تلقائي إضافي بعد ثانية
+        setTimeout(()=> window.location.href = cpaLink, 1000);
+    }
+},1000);
+</script>
+</body>
+</html>
